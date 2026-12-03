@@ -35,11 +35,11 @@ jobs:
     - name: Setup Flatpak
       run: |
         sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-        sudo flatpak install -y flathub org.freedesktop.Platform//23.08
-        sudo flatpak install -y flathub org.freedesktop.Sdk//23.08
+        sudo flatpak install -y flathub org.freedesktop.Platform//26.08
+        sudo flatpak install -y flathub org.freedesktop.Sdk//26.08
         sudo flatpak install -y flathub org.flatpak.Builder
-        sudo flatpak install -y flathub org.electronjs.Electron2.BaseApp//23.08
-        sudo flatpak install -y flathub org.freedesktop.Sdk.Extension.node20//23.08
+        sudo flatpak install -y flathub org.electronjs.Electron2.BaseApp//26.08
+        sudo flatpak install -y flathub org.freedesktop.Sdk.Extension.node20//26.08
 
     - name: Install dependencies and verify package-lock.json
       run: |
@@ -293,6 +293,14 @@ jobs:
             with open(filename, 'r') as f:
                 data = yaml.load(f)
 
+            runtime_version = '26.08'
+            if data.get('runtime-version') != runtime_version:
+                print(f"Updating runtime-version: {data.get('runtime-version')} -> {runtime_version}")
+                data['runtime-version'] = runtime_version
+            if data.get('base-version') != runtime_version:
+                print(f"Updating base-version: {data.get('base-version')} -> {runtime_version}")
+                data['base-version'] = runtime_version
+
             # Find and update the librelinkupdesktop module
             for module in data.get('modules', []):
                 if module.get('name') == 'librelinkupdesktop':
@@ -411,6 +419,13 @@ jobs:
         set -e
         MANIFEST=rocks.poopjournal.librelinkupdesktop.yml
         touched=false
+        for field in runtime-version base-version; do
+          if ! grep -qE "^${field}: '26\\.08'" "$MANIFEST"; then
+            sed -i "s/^${field}: .*/${field}: '26.08'/" "$MANIFEST"
+            touched=true
+            echo "Updated ${field} to 26.08"
+          fi
+        done
         if grep -q 'npx ts-node' "$MANIFEST"; then
           sed -i 's/npx ts-node/npx tsx/g' "$MANIFEST"
           touched=true
