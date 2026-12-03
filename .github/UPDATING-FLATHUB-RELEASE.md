@@ -10,7 +10,7 @@ Ensure the following tools are installed on your system:
 - Flatpak
 - Flatpak Builder
 - org.electronjs.Electron2.BaseApp//26.08
-- org.freedesktop.Sdk.Extension.node20//26.08
+- org.freedesktop.Sdk.Extension.node24//26.08
 
 Execute the following commands to install the necessary tools:
 
@@ -19,7 +19,7 @@ sudo apt install flatpak
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 flatpak install -y flathub org.flatpak.Builder
 flatpak install flathub org.electronjs.Electron2.BaseApp//26.08
-flatpak install flathub org.freedesktop.Sdk.Extension.node20//26.08
+flatpak install flathub org.freedesktop.Sdk.Extension.node24//26.08
 sudo apt install flatpak-builder
 ```
 

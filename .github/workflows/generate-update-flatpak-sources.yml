@@ -33,7 +33,7 @@ jobs:
         sudo flatpak install -y flathub org.freedesktop.Sdk//26.08
         sudo flatpak install -y flathub org.flatpak.Builder
         sudo flatpak install -y flathub org.electronjs.Electron2.BaseApp//26.08
-        sudo flatpak install -y flathub org.freedesktop.Sdk.Extension.node20//26.08
+        sudo flatpak install -y flathub org.freedesktop.Sdk.Extension.node24//26.08
 
     - name: Install dependencies and verify package-lock.json
       run: |

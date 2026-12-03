@@ -39,7 +39,7 @@ jobs:
         sudo flatpak install -y flathub org.freedesktop.Sdk//26.08
         sudo flatpak install -y flathub org.flatpak.Builder
         sudo flatpak install -y flathub org.electronjs.Electron2.BaseApp//26.08
-        sudo flatpak install -y flathub org.freedesktop.Sdk.Extension.node20//26.08
+        sudo flatpak install -y flathub org.freedesktop.Sdk.Extension.node24//26.08
 
     - name: Install dependencies and verify package-lock.json
       run: |
@@ -301,6 +301,16 @@ jobs:
                 print(f"Updating base-version: {data.get('base-version')} -> {runtime_version}")
                 data['base-version'] = runtime_version
 
+            node_ext = 'org.freedesktop.Sdk.Extension.node24'
+            if data.get('sdk-extensions') != [node_ext]:
+                print(f"Updating sdk-extensions -> {node_ext}")
+                data['sdk-extensions'] = [node_ext]
+            node_bin = '/usr/lib/sdk/node24/bin'
+            build_options = data.setdefault('build-options', {})
+            if build_options.get('append-path') != node_bin:
+                print(f"Updating append-path -> {node_bin}")
+                build_options['append-path'] = node_bin
+
             # Find and update the librelinkupdesktop module
             for module in data.get('modules', []):
                 if module.get('name') == 'librelinkupdesktop':
@@ -426,6 +436,12 @@ jobs:
             echo "Updated ${field} to 26.08"
           fi
         done
+        if grep -q 'org.freedesktop.Sdk.Extension.node20' "$MANIFEST"; then
+          sed -i 's/org.freedesktop.Sdk.Extension.node20/org.freedesktop.Sdk.Extension.node24/g' "$MANIFEST"
+          sed -i 's|/usr/lib/sdk/node20/bin|/usr/lib/sdk/node24/bin|g' "$MANIFEST"
+          touched=true
+          echo "Updated Node SDK extension to node24 for runtime 26.08"
+        fi
         if grep -q 'npx ts-node' "$MANIFEST"; then
           sed -i 's/npx ts-node/npx tsx/g' "$MANIFEST"
           touched=true

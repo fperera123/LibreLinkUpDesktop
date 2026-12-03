@@ -51,7 +51,7 @@ Trigger the action by either:
 
 ## 4) What the workflow does (at a glance)
 
-1. **Installs Flatpak & tooling** (SDK 26.08, Node 20 extension, Builder).
+1. **Installs Flatpak & tooling** (SDK 26.08, Node 24 extension, Builder).
 2. **Runs `npm install`** to ensure a valid lockfile and dependency graph.
 3. **Generates `generated-sources.json`** via `flatpak-node-generator`.
 4. **Commits to SOURCE_REPO** if `generated-sources.json` changed (also uploaded as an artifact).
